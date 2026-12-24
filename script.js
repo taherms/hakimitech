@@ -42,10 +42,11 @@ if (!calm && matchMedia('(hover: hover)').matches) hero.addEventListener('pointe
   $('tilt').style.setProperty('--rx', (.5 - y / r.height) * 10 + 'deg');
 });
 
-// Headings and service rows appear once as they enter the screen.
+// Headings, service rows and project cards appear once as they enter the screen.
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.up').forEach(el => seen.observe(el));
 [...$('list').children].forEach((el, i) => { el.style.setProperty('--n', i); seen.observe(el); });
+[...$('more').children].forEach((el, i) => { el.style.setProperty('--n', i % 4); seen.observe(el); });
 
 // Scroll: the steps line fills, and each work card shrinks as the next one covers it.
 const cards = [...$('stack').children], steps = $('steps');
